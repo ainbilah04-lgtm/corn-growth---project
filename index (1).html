@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>Modul Teknologi Produk Agro</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            background-color: #fafbfc;
+            @bottom-right {
+                content: counter(page);
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                font-size: 9pt;
+                color: #888;
+            }
+            @bottom-left {
+                content: "SFP: Agro Product Technology — Universiti & Institut Penyelidikan";
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                font-size: 9pt;
+                color: #888;
+            }
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #2c3e50;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            font-size: 10.5pt;
+        }
+
+        .header-container {
+            background-color: #1e4620;
+            color: #ffffff;
+            margin: -20mm -15mm 25px -15mm;
+            padding: 30px 15mm 25px 15mm;
+            border-bottom: 5px solid #8ba870;
+        }
+
+        h1 {
+            font-size: 20pt;
+            margin: 0 0 5px 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 13pt;
+            color: #a3cfbb;
+            margin: 0 0 10px 0;
+            font-weight: 400;
+        }
+
+        .subtitle {
+            font-size: 10.5pt;
+            color: #e2f0d9;
+            margin: 0;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        h3 {
+            font-size: 13pt;
+            color: #1e4620;
+            border-left: 4px solid #8ba870;
+            padding-left: 10px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin: 0 0 12px 0;
+            text-align: justify;
+        }
+
+        .math-box {
+            background-color: #f1f5f0;
+            border: 1px solid #d3e2cd;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+
+        .math-title {
+            font-weight: bold;
+            color: #2e6930;
+            margin-bottom: 5px;
+            font-size: 11pt;
+        }
+
+        .math-expr {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 13pt;
+            color: #111;
+            text-align: center;
+            margin: 8px 0;
+        }
+
+        .math-desc {
+            font-size: 9.5pt;
+            color: #555;
+        }
+
+        .highlight-box {
+            background-color: #fff9e6;
+            border-left: 4px solid #f39c12;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+            page-break-inside: avoid;
+        }
+
+        .highlight-title {
+            font-weight: bold;
+            color: #b7791f;
+            margin-bottom: 4px;
+        }
+
+        .code-container {
+            background-color: #1a1a1a;
+            color: #f8f8f2;
+            border-radius: 6px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9.5pt;
+            line-height: 1.4;
+            margin: 15px 0;
+            white-space: pre;
+            page-break-inside: auto;
+        }
+
+        .code-comment { color: #75715e; font-style: italic; }
+        .code-keyword { color: #f92672; font-weight: bold; }
+        .code-string { color: #e6db74; }
+        .code-number { color: #ae81ff; }
+        .code-func { color: #66d9ef; }
+
+        .badge {
+            display: inline-block;
+            background-color: #e2f0d9;
+            color: #2e6930;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 9pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 8.5pt;
+            color: #7f8c8d;
+            margin-top: 30px;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>🌾 SFP: Agro Product Technology</h1>
+        <h2>Aplikasi Kalkulus Pembezaan dalam Pemantauan Kadar Pertumbuhan Jagung</h2>
+        <div class="subtitle">Simulasi Biosains Interaktif Graf Ketinggian Instantaneous Keturunan Zea mays (100 Hari)</div>
+    </div>
+
+    <div class="badge">Model Matematika Kubik (MARDI Baseline)</div>
+    
+    <p>
+        Dalam bidang agronomi jagung bijian moden, pengiraan kadar pertumbuhan secara tepat membolehkan pengurusan input ladang dilakukan dengan efisien. Dokumen ini membekalkan formula matematik (kalkulus pembezaan) berserta kod implementasi penuh dalam bahasa <strong>Python (Matplotlib & Dash)</strong> untuk membina grafik interaktif visualisasi trajektori 100 hari tanaman jagung.
+    </p>
+
+    <h3>📐 Pemodelan Kalkulus (Calculus Modeling)</h3>
+    
+    <div class="math-box">
+        <div class="math-title">1. Fungsi Ketinggian Tanaman — f(x)</div>
+        <div class="math-expr">f(x) = -0.0006x³ + 0.092x² - 1.2x + 10</div>
+        <div class="math-desc"><strong>Nota:</strong> Mengira jumlah ketinggian menegak tanaman dalam unit sentimeter (cm) pada Hari ke-x.</div>
+    </div>
+
+    <div class="math-box">
+        <div class="math-title">2. Fungsi Halaju Pertumbuhan (Kadar Perubahan Segera) — f'(x)</div>
+        <div class="math-expr">f'(x) = -0.0018x² + 0.184x - 1.2</div>
+        <div class="math-desc"><strong>Nota:</strong> Merupakan terbitan pertama (derivative) yang memberikan kadar pemanjangan struktur dalam unit sentimeter per hari (cm/hari).</div>
+    </div>
+
+    <div class="highlight-box">
+        <div class="highlight-title">🌽 Konteks Biosains & Tingkap Pembajaan</div>
+        <p style="margin:0; font-size:10pt; text-align:justify;">
+            Melalui penjejakan nilai maksimum bagi halaju pertumbuhan <span style="font-family:serif; font-style:italic; font-weight:bold;">f'(x)</span>, petani dapat mengenal pasti <strong>Fasa Pecutan Maksimum</strong> (sekitar Hari ke-51). Fasa ini memerlukan bekalan Nitrogen yang sangat tinggi sebelum tanaman memasuki fasa kritikal pengeluaran bunga jantan (<em>tasseling</em>) dan penumbuan rambut jagung (<em>silking</em>). Data ini disesuaikan daripada profil pertumbuhan Institut Penyelidikan dan Kemajuan Pertanian Malaysia (MARDI).
+        </p>
+    </div>
+
+    <h3>💻 Kod Python 1: Penjanaan Graf Statik & Analisis Data (Matplotlib)</h3>
+    <p>Kod di bawah digunakan untuk memplot trajektori ketinggian dan kadar pertumbuhan harian serta menandakan titik kritikal pembajaan pupuk harian.</p>
+
+    <div class="code-container"><span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+<span class="code-keyword">import</span> matplotlib.pyplot <span class="code-keyword">as</span> plt
+
+<span class="code-comment"># 1. Definisi fungsi ketinggian f(x) dan halaju f'(x)</span>
+<span class="code-keyword">def</span> <span class="code-func">f</span>(x):
+    <span class="code-keyword">return</span> -<span class="code-number">0.0006</span>*x**<span class="code-number">3</span> + <span class="code-number">0.092</span>*x**<span class="code-number">2</span> - <span class="code-number">1.2</span>*x + <span class="code-number">10</span>
+
+<span class="code-keyword">def</span> <span class="code-func">df</span>(x):
+    <span class="code-keyword">return</span> -<span class="code-number">0.0018</span>*x**<span class="code-number">2</span> + <span class="code-number">0.184</span>*x - <span class="code-number">1.2</span>
+
+<span class="code-comment"># 2. Janakan data dari Hari 5 hingga Hari 100</span>
+hari = np.linspace(<span class="code-number">5</span>, <span class="code-number">100</span>, <span class="code-number">500</span>)
+tinggi = f(hari)
+halaju = df(hari)
+
+<span class="code-comment"># 3. Setup visualisasi dwi-paksi (Dual Axis Plot)</span>
+fig, ax1 = plt.subplots(figsize=(<span class="code-number">10</span>, <span class="code-number">5.5</span>))
+
+<span class="code-comment"># Plot Ketinggian (Paksi Kiri)</span>
+color = <span class="code-string">'#2e6930'</span>
+ax1.set_xlabel(<span class="code-string">'Hari Pertumbuhan (Day x)'</span>, fontweight=<span class="code-string">'bold'</span>)
+ax1.set_ylabel(<span class="code-string">'Total Ketinggian Pokok (cm)'</span>, color=color, fontweight=<span class="code-string">'bold'</span>)
+ax1.plot(hari, tinggi, color=color, linewidth=<span class="code-number">2.5</span>, label=<span class="code-string">'Ketinggian f(x)'</span>)
+ax1.tick_params(axis=<span class="code-string">'y'</span>, labelcolor=color)
+ax1.grid(True, linestyle=<span class="code-string">'--'</span>, alpha=<span class="code-number">0.5</span>)
+
+<span class="code-comment"># Plot Halaju (Paksi Kanan)</span>
+ax2 = ax1.twinx()
+color = <span class="code-string">'#e67e22'</span>
+ax2.set_ylabel(<span class="code-string">'Kadar Pertumbuhan Harian f'(x) [cm/hari]'</span>, color=color, fontweight=<span class="code-string">'bold'</span>)
+ax2.plot(hari, halaju, color=color, linewidth=<span class="code-number">2</span>, linestyle=<span class="code-string">'--'</span>, label=<span class="code-string">'Halaju f'(x)'</span>)
+ax2.tick_params(axis=<span class="code-string">'y'</span>, labelcolor=color)
+
+<span class="code-comment"># Tandakan Titik Kritikal Pembajaan (Puncak Halaju pada Hari ke-51)</span>
+ax2.plot(<span class="code-number">51.1</span>, <span class="code-number">3.5</span>, marker=<span class="code-string">'o'</span>, color=<span class="code-string">'red'</span>, markersize=<span class="code-number">8</span>)
+ax2.annotate(<span class="code-string">'Zon Kritikal Baja Nitrogen
+(Hari 51, Laju Max: 3.5cm/hari)'</span>, 
+             xy=(<span class="code-number">51.1</span>, <span class="code-number">3.5</span>), xytext=(<span class="code-number">60</span>, <span class="code-number">2.8</span>),
+             arrowprops=dict(facecolor=<span class="code-string">'black'</span>, shrink=<span class="code-number">0.05</span>, width=<span class="code-number">1</span>, headwidth=<span class="code-number">6</span>))
+
+plt.title(<span class="code-string">'Simulasi Trajektori Pertumbuhan Jagung Bijian 100 Hari (Kalkulus Pembezaan)'</span>, fontsize=<span class="code-number">12</span>, fontweight=<span class="code-string">'bold'</span>, pad=<span class="code-number">15</span>)
+fig.tight_layout()
+plt.show()</div>
+
+    <div style="page-break-before: always;"></div>
+
+    <h3>💻 Kod Python 2: Dashboard Web Interaktif (Dash & Plotly)</h3>
+    <p>Jika anda ingin aplikasi yang boleh diklik (Interactive Inspector) di mana pengguna boleh menggerakkan tetikus untuk melihat kadar pertumbuhan harian secara langsung, gunakan kod berasaskan kerangka <strong>Dash Plotly</strong> di bawah:</p>
+
+    <div class="code-container"><span class="code-keyword">import</span> dash
+<span class="code-keyword">from</span> dash <span class="code-keyword">import</span> dcc, html
+<span class="code-keyword">from</span> dash.dependencies <span class="code-keyword">import</span> Input, Output
+<span class="code-keyword">import</span> plotly.graph_objects <span class="code-keyword">as</span> go
+<span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> us
+
+<span class="code-comment"># Inisialisasi App</span>
+app = dash.Dash(__name__)
+
+<span class="code-comment"># Layout Aplikasi</span>
+app.layout = html.Div(style={<span class="code-string">'fontFamily'</span>: <span class="code-string">'Arial'</span>, <span class="code-string">'padding'</span>: <span class="code-string">'20px'</span>}, children=[
+    html.H2(<span class="code-string">"Derivative Inspector: Kitaran Jagung Zea mays"</span>, style={<span class="code-string">'color'</span>: <span class="code-string">'#1e4620'</span>}),
+    html.P(<span class="code-string">"Gerakkan tetikus atau klik pada graf untuk memapar pemalar pembezaan pertumbuhan:"</span>),
+    
+    dcc.Graph(id=<span class="code-string">'live-graph'</span>),
+    
+    html.Div(id=<span class="code-string">'inspector-output'</span>, style={
+        <span class="code-string">'marginTop'</span>: <span class="code-string">'20px'</span>, <span class="code-string">'padding'</span>: <span class="code-string">'15px'</span>, 
+        <span class="code-string">'backgroundColor'</span>: <span class="code-string">'#e2f0d9'</span>, <span class="code-string">'borderRadius'</span>: <span class="code-string">'5px'</span>,
+        <span class="code-string">'fontSize'</span>: <span class="code-string">'16px'</span>, <span class="code-string">'fontWeight'</span>: <span class="code-string">'bold'</span>
+    })
+])
+
+<span class="code-comment"># Callback untuk Grafik Interaktif</span>
+<span class="code-font">@app.callback</span>(
+    [Output(<span class="code-string">'live-graph'</span>, <span class="code-string">'figure'</span>), Output(<span class="code-string">'inspector-output'</span>, <span class="code-string">'children'</span>)],
+    [Input(<span class="code-string">'live-graph'</span>, <span class="code-string">'hoverData'</span>)]
+)
+<span class="code-keyword">def</span> <span class="code-func">update_graph</span>(hoverData):
+    x_val = <span class="code-number">50</span>  <span class="code-comment"># Nilai lalai awal</span>
+    <span class="code-keyword">if</span> hoverData:
+        x_val = hoverData[<span class="code-string">'points'</span>][<span class="code-number">0</span>][<span class="code-string">'x'</span>]
+    
+    hari = np.linspace(<span class="code-number">5</span>, <span class="code-number">100</span>, <span class="code-number">96</span>)
+    tinggi = -<span class="code-number">0.0006</span>*hari**<span class="code-number">3</span> + <span class="code-number">0.092</span>*hari**<span class="code-number">2</span> - <span class="code-number">1.2</span>*hari + <span class="code-number">10</span>
+    
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=hari, y=tinggi, name=<span class="code-string">'Tinggi (cm)'</span>, line=dict(color=<span class="code-string">'#2e6930'</span>, width=<span class="code-number">3</span>)))
+    
+    <span class="code-comment"># Kira parameter secara dinamik mengikut kalkulus terbitan</span>
+    h_skrg = -<span class="code-number">0.0006</span>*x_val**<span class="code-number">3</span> + <span class="code-number">0.092</span>*x_val**<span class="code-number">2</span> - <span class="code-number">1.2</span>*x_val + <span class="code-number">10</span>
+    halaju_skrg = -<span class="code-number">0.0018</span>*x_val**<span class="code-number">2</span> + <span class="code-number">0.184</span>*x_val - <span class="code-number">1.2</span>
+    
+    <span class="code-comment"># Tambah marker di kedudukan semasa</span>
+    fig.add_trace(go.Scatter(x=[x_val], y=[h_skrg], mode=<span class="code-string">'markers'</span>, marker=dict(color=<span class="code-string">'red'</span>, size=<span class="code-number">12</span>), name=<span class="code-string">'Inspector'</span>))
+    
+    fig.update_layout(title=<span class="code-string">'Keluk Ketinggian Pokok Jagung (Klik/Gerakkan Hover)'</span>, xaxis_title=<span class="code-string">'Hari'</span>, yaxis_title=<span class="code-string">'Ketinggian (cm)'</span>)
+    
+    text_out = f<span class="code-string">"🔎 INSPECTOR OPERATIONAL ➔ Hari Ke-{x_val:.1f} | Ketinggian Tanaman: {h_skrg:.1f} cm | Halaju Pertumbuhan Seketika (f'(x)): {halaju_skrg:.3f} cm/hari"</span>
+    
+    <span class="code-keyword">return</span> fig, text_out
+
+<span class="code-keyword">if</span> __name__ == <span class="code-string">'__main__'</span>:
+    app.run_server(debug=<span class="code-number">True</span>)</div>
+
+    <div class="footer">
+        Agro-Product Technology Educational Resource &copy; 2026 &bull; Pemodelan Biosains Matematik
+    </div>
+
+</body>
+</html>
